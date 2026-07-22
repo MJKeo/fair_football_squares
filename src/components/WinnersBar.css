@@ -1,0 +1,70 @@
+.winners {
+  width: 100%;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 20px;
+}
+
+.winners__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.winners__waiting {
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.winners__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.winner {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  background: var(--surface-sunken);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-md);
+}
+
+.winner--wild {
+  border-left-color: var(--winner-line);
+  background: var(--winner);
+}
+
+.winner__period {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.winner__name {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.winner__score,
+.winner__square {
+  font-family: var(--font-num);
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.winner__square {
+  color: var(--ink-faint);
+}

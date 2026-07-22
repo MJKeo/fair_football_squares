@@ -1,0 +1,176 @@
+.picker {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.picker__card {
+  width: 100%;
+  max-width: 720px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  padding: 28px;
+}
+
+.picker__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.picker__title {
+  margin: 8px 0 0;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.picker__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.picker__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.picker__date input {
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+}
+
+.btn--ghost {
+  padding: 9px 14px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+}
+
+.btn--ghost:hover {
+  background: var(--line);
+}
+
+.btn--sm {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+.picker__msg {
+  color: var(--ink-muted);
+  font-size: 14px;
+  padding: 8px 0;
+}
+
+.picker__msg--error {
+  color: var(--play-touchdown-two-ink);
+}
+
+.picker__list {
+  display: grid;
+  gap: 10px;
+}
+
+.picker-game {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.picker-game:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.picker-game__teams {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.picker-team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-muted);
+}
+
+.picker-team--winner {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.picker-team__logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.picker-team__name {
+  font-size: 15px;
+  min-width: 130px;
+}
+
+.picker-team__score {
+  font-family: var(--font-num);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.picker-game__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.picker-game__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.picker-game__status--in {
+  color: var(--play-touchdown-two-ink);
+  font-weight: 700;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.picker-game__actions {
+  display: flex;
+  gap: 8px;
+}

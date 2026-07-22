@@ -1,14 +1,170 @@
-.grid {
-    display: grid;
-    grid-template-columns: repeat(11, 1fr); /* 11 columns of equal size */
-    grid-template-rows: repeat(11, 1fr);   /* 11 rows of equal size */
-    width: 100%;                           /* Grid width adapts to screen */
-    margin: 0 auto;                        /* Center the grid horizontally */
-    align-self: center;
-    transform: translateX(-25px);
-  }
-  
-  .cell {
-    /* border: 1px solid #ddd; Optional: Add a border for visibility */
-    background-color: #f0f0f0;
-  }
+.board {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+.board__team {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.board__team-logo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+
+.board__team--home {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 9px 12px;
+}
+
+.board__team--away {
+  grid-column: 1;
+  grid-row: 2;
+  padding: 12px 9px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.board__team--away .board__team-logo {
+  transform: rotate(90deg);
+}
+
+.board__grid {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: 30px repeat(10, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 3px;
+  font-size: 11px;
+  line-height: 1.15;
+  text-align: center;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  transition: background 0.25s, color 0.25s, transform 0.15s;
+}
+
+.cell__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.cell--name {
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.cell--hat {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--surface-sunken),
+    var(--surface-sunken) 5px,
+    #e4e7ec 5px,
+    #e4e7ec 10px
+  );
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.cell--label {
+  aspect-ratio: auto;
+  background: transparent;
+  font-family: var(--font-num);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+.cell--label.cell--live {
+  color: var(--ink-inverse);
+  background: var(--accent);
+}
+
+/* The square the game is sitting on right now. */
+.cell--live {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink-inverse);
+  font-weight: 700;
+  transform: scale(1.06);
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+
+.cell--winner {
+  outline: 2px solid var(--winner-line);
+  outline-offset: -2px;
+}
+
+.cell--reach {
+  border-color: transparent;
+}
+
+.cell__badge {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font-family: var(--font-num);
+  font-size: 8px;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.play-safety {
+  background: var(--play-safety);
+  color: var(--play-safety-ink);
+}
+
+.play-field-goal {
+  background: var(--play-field-goal);
+  color: var(--play-field-goal-ink);
+}
+
+.play-touchdown {
+  background: var(--play-touchdown);
+  color: var(--play-touchdown-ink);
+}
+
+.play-touchdown-xp {
+  background: var(--play-touchdown-xp);
+  color: var(--play-touchdown-xp-ink);
+}
+
+.play-touchdown-two {
+  background: var(--play-touchdown-two);
+  color: var(--play-touchdown-two-ink);
+}
+
+@media (max-width: 720px) {
+  .cell { font-size: 9px; }
+  .board__team { font-size: 11px; }
+}
